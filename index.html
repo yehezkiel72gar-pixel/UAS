@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VENTURA FORUM '26 — Seminar Kewirausahaan & Inovasi Bisnis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Ambient Soft Gradient Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="glass-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon">✦</span> Ventura<span>Forum</span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="jadwal.html">Jadwal & Agenda <span id="agenda-badge" class="soft-badge">0</span></a></li>
+          <li><a href="reservasi.html">Reservasi Tiket <span id="pass-badge" class="soft-badge coral">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-soft container">
+      <div class="hero-glass-panel">
+        <div class="hero-left">
+          <span class="soft-pill">20 Desember 2026 • Grand Ballroom Serang</span>
+          <h1>Merancang Masa Depan Bisnis Mandiri & Berkelanjutan.</h1>
+          <p class="hero-lead">
+            Seminar kewirausahaan nasional yang mempertemukan mahasiswa, perintis UMKM, dan praktisi ekonomi digital untuk membedah strategi validasi produk hingga manajemen arus kas.
+          </p>
+
+          <!-- Live Countdown Widget -->
+          <div class="countdown-box" aria-label="Hitung Mundur Acara">
+            <div class="cd-item">
+              <strong id="cd-days">00</strong>
+              <span>Hari</span>
+            </div>
+            <div class="cd-item">
+              <strong id="cd-hours">00</strong>
+              <span>Jam</span>
+            </div>
+            <div class="cd-item">
+              <strong id="cd-mins">00</strong>
+              <span>Menit</span>
+            </div>
+            <div class="cd-item">
+              <strong id="cd-secs">00</strong>
+              <span>Detik</span>
+            </div>
+          </div>
+
+          <div class="hero-btns">
+            <a href="reservasi.html" class="btn-soft btn-primary-soft">Pesan Tiket Seminar</a>
+            <a href="jadwal.html" class="btn-soft btn-glass">Susun Jadwal Sesi</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="image-glass-card">
+            <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80" alt="Diskusi Panel Seminar Kewirausahaan">
+            <div class="floating-info-card">
+              <span class="dot-live"></span>
+              <div>
+                <strong>Pendaftaran Batch 2 Dibuka</strong>
+                <small>Diskon grup otomatis 15% untuk pembelian &ge; 3 tiket</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights-section container">
+      <div class="highlights-grid">
+        <div class="soft-card highlight-item">
+          <div class="icon-bubble indigo">01</div>
+          <h3>Studi Kasus Nyata</h3>
+          <p>Bukan sekadar teori—pembicara membedah laporan pertumbuhan dan tantangan operasional bisnis mereka.</p>
+        </div>
+        <div class="soft-card highlight-item">
+          <div class="icon-bubble mint">02</div>
+          <h3>Klinik Pitching & Bisnis</h3>
+          <p>Kesempatan berdiskusi langsung mengenai model bisnis, pemasaran digital, dan legalitas usaha.</p>
+        </div>
+        <div class="soft-card highlight-item">
+          <div class="icon-bubble coral">03</div>
+          <h3>E-Sertifikat & Modul</h3>
+          <p>Setiap peserta terdaftar memperoleh E-Sertifikat resmi serta paket template rencana bisnis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speakers Lineup -->
+    <section class="speakers-area container">
+      <div class="section-header-soft">
+        <div>
+          <span class="soft-pill">Narasumber Terpilih</span>
+          <h2>Pembicara Utama Ventura Forum '26</h2>
+        </div>
+        <a href="jadwal.html" class="link-arrow">Lihat detail jam sesi &rarr;</a>
+      </div>
+
+      <div class="speaker-cards-grid">
+        <article class="soft-card speaker-box">
+          <div class="speaker-head">
+            <div class="avatar-circle indigo">RP</div>
+            <div>
+              <h3>Raka Pratama, M.B.A.</h3>
+              <span>Founder — Kopi Nusantara Roastery</span>
+            </div>
+          </div>
+          <p class="speaker-topic">"Strategi Bootstrapping UMKM Kuliner dari Kedai Kecil Menjadi 45 Gerai Mandiri"</p>
+          <span class="time-chip">Sesi Pagi • 09:00 WIB</span>
+        </article>
+
+        <article class="soft-card speaker-box">
+          <div class="speaker-head">
+            <div class="avatar-circle mint">NK</div>
+            <div>
+              <h3>Nadia Kusuma</h3>
+              <span>Managing Partner — Artha Ventures</span>
+            </div>
+          </div>
+          <p class="speaker-topic">"Menyusun Unit Economics & Valuasi Sehat bagi Wirausaha Tahap Awal"</p>
+          <span class="time-chip">Sesi Pagi • 10:45 WIB</span>
+        </article>
+
+        <article class="soft-card speaker-box">
+          <div class="speaker-head">
+            <div class="avatar-circle coral">DW</div>
+            <div>
+              <h3>Dimas Wijaya</h3>
+              <span>Head of Growth — PasarEkspor.id</span>
+            </div>
+          </div>
+          <p class="speaker-topic">"Digitalisasi Rantai Pasok & Ekspor Produk Lokal ke Pasar Asia Tenggara"</p>
+          <span class="time-chip">Sesi Siang • 13:15 WIB</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="soft-footer">
+    <div class="container footer-flex">
+      <strong>Ventura Forum '26</strong>
+      <span>Aplikasi Event & Ticket Management — Project UAS Pemrograman Web 1</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

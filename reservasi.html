@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservasi Tiket & E-Pass — VENTURA FORUM '26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header class="glass-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon">✦</span> Ventura<span>Forum</span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="jadwal.html">Jadwal & Agenda <span id="agenda-badge" class="soft-badge">0</span></a></li>
+          <li><a href="reservasi.html" class="active">Reservasi Tiket <span id="pass-badge" class="soft-badge coral">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrapper">
+    <div class="page-intro">
+      <span class="soft-pill">Registrasi Online</span>
+      <h1>Pilih Kategori Tiket & Data Peserta</h1>
+      <p>Pembelian minimal 3 tiket otomatis mendapatkan diskon grup 15%, atau gunakan kode promo <strong>VENTURA26</strong>.</p>
+    </div>
+
+    <!-- Pilihan Kategori Tiket -->
+    <section id="ticket-packages" class="packages-grid" aria-label="Pilihan Kategori Tiket"></section>
+
+    <!-- Form & Ringkasan Pembayaran -->
+    <div class="reservation-grid">
+      <section class="soft-card form-card-soft">
+        <h2>Formulir Pendaftaran Peserta</h2>
+        <p class="muted-text">Pastikan nama lengkap dan email aktif sudah benar untuk penerbitan E-Pass dan E-Sertifikat.</p>
+
+        <form id="booking-form" novalidate>
+          <div class="form-row-2">
+            <div class="input-block">
+              <label for="reg-fullname">Nama Lengkap Peserta *</label>
+              <input type="text" id="reg-fullname" placeholder="Contoh: Aulia Rahmawati">
+              <small class="validation-msg" id="val-fullname"></small>
+            </div>
+            <div class="input-block">
+              <label for="reg-email">Email Aktif *</label>
+              <input type="email" id="reg-email" placeholder="aulia@email.com">
+              <small class="validation-msg" id="val-email"></small>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="input-block">
+              <label for="reg-whatsapp">Nomor WhatsApp *</label>
+              <input type="tel" id="reg-whatsapp" placeholder="081234567890">
+              <small class="validation-msg" id="val-whatsapp"></small>
+            </div>
+            <div class="input-block">
+              <label for="reg-institution">Kampus / Instansi / Nama Usaha *</label>
+              <input type="text" id="reg-institution" placeholder="Contoh: Universitas Pamulang">
+              <small class="validation-msg" id="val-institution"></small>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="input-block">
+              <label for="reg-quantity">Jumlah Tiket (1 - 10) *</label>
+              <input type="number" id="reg-quantity" value="1" min="1" max="10">
+              <small class="validation-msg" id="val-quantity"></small>
+            </div>
+            <div class="input-block">
+              <label for="reg-payment">Metode Pembayaran *</label>
+              <select id="reg-payment">
+                <option value="">-- Pilih Pembayaran --</option>
+                <option value="QRIS Instan">QRIS Instan (Semua E-Wallet & M-Banking)</option>
+                <option value="Virtual Account BCA">Virtual Account BCA</option>
+                <option value="Virtual Account BNI">Virtual Account BNI</option>
+              </select>
+              <small class="validation-msg" id="val-payment"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-soft btn-primary-soft btn-full">
+            Konfirmasi Pendaftaran & Terbitkan E-Pass
+          </button>
+        </form>
+      </section>
+
+      <!-- Ringkasan Biaya -->
+      <aside class="soft-card summary-card-soft">
+        <h3>Ringkasan Reservasi</h3>
+
+        <div class="selected-pkg-pill">
+          <small>Kategori Dipilih</small>
+          <strong id="display-pkg-name">Student / Reguler Pass</strong>
+          <span id="display-pkg-price">Rp 75.000 / peserta</span>
+        </div>
+
+        <div class="promo-field-box">
+          <label for="promo-code-input">Kode Promo Tambahan</label>
+          <div class="promo-flex">
+            <input type="text" id="promo-code-input" placeholder="Ketik: VENTURA26">
+            <button type="button" id="apply-code-btn" class="btn-soft btn-glass">Terapkan</button>
+          </div>
+          <small id="promo-note-text" class="promo-hint"></small>
+        </div>
+
+        <div class="price-breakdown">
+          <div class="price-line">
+            <span>Subtotal Tiket</span>
+            <span id="line-subtotal">Rp 75.000</span>
+          </div>
+          <div class="price-line discount">
+            <span>Diskon Grup (&ge;3 Tiket 15%)</span>
+            <span id="line-group-disc">- Rp 0</span>
+          </div>
+          <div class="price-line discount">
+            <span>Potongan Kode Promo</span>
+            <span id="line-promo-disc">- Rp 0</span>
+          </div>
+          <div class="price-line total">
+            <span>Total Pembayaran</span>
+            <span id="line-grand-total">Rp 75.000</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Daftar E-Pass Digital Tersimpan -->
+    <section class="epass-section">
+      <div class="section-header-soft">
+        <div>
+          <span class="soft-pill">Tiket Aktif</span>
+          <h2>E-Pass Peserta Terdaftar</h2>
+        </div>
+        <button id="clear-passes-btn" class="btn-soft btn-glass">Hapus Riwayat Tiket</button>
+      </div>
+      <div id="digital-passes-grid" class="passes-grid"></div>
+    </section>
+  </main>
+
+  <div id="soft-toast" class="soft-toast" role="status" aria-live="polite"></div>
+
+  <footer class="soft-footer">
+    <div class="container footer-flex">
+      <strong>Ventura Forum '26</strong>
+      <span>Aplikasi Event & Ticket Management — Project UAS Pemrograman Web 1</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

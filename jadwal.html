@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal & Agenda — VENTURA FORUM '26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header class="glass-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon">✦</span> Ventura<span>Forum</span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="jadwal.html" class="active">Jadwal & Agenda <span id="agenda-badge" class="soft-badge">0</span></a></li>
+          <li><a href="reservasi.html">Reservasi Tiket <span id="pass-badge" class="soft-badge coral">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-wrapper">
+    <div class="page-intro">
+      <span class="soft-pill">Susunan Acara • 20 Desember 2026</span>
+      <h1>Jadwal Seminar & Agenda Pribadi</h1>
+      <p>Cari topik materi, saring berdasarkan kategori sesi, atau tandai sesi favorit ke dalam daftar agenda pribadimu.</p>
+    </div>
+
+    <!-- Kontrol Filter & Pencarian (jQuery) -->
+    <div class="soft-card toolbar-glass">
+      <div class="filter-pills" role="group" aria-label="Filter Kategori Sesi">
+        <button class="pill-filter active" data-track="Semua">Semua Sesi</button>
+        <button class="pill-filter" data-track="Keynote">Keynote Talk</button>
+        <button class="pill-filter" data-track="Panel">Diskusi Panel</button>
+        <button class="pill-filter" data-track="Workshop">Hands-On Workshop</button>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="agenda-search" placeholder="Cari topik atau nama pembicara...">
+      </div>
+    </div>
+
+    <div class="schedule-layout">
+      <!-- Daftar Jadwal Utama -->
+      <section id="agenda-list-container" class="agenda-column" aria-label="Daftar Sesi Seminar"></section>
+
+      <!-- Sidebar Agenda Tersimpan -->
+      <aside class="soft-card saved-agenda-panel">
+        <div class="saved-head">
+          <h3>Agenda Pilihanmu</h3>
+          <span id="saved-count-text" class="soft-pill">0 Sesi</span>
+        </div>
+        <p class="saved-desc">Sesi yang kamu tandai akan tersimpan otomatis sebagai pengingat jadwal selama acara.</p>
+        <div id="saved-agenda-items" class="saved-list"></div>
+        <a href="reservasi.html" class="btn-soft btn-primary-soft btn-full" style="margin-top: 1.2rem;">
+          Lanjut Reservasi Tiket &rarr;
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <div id="soft-toast" class="soft-toast" role="status" aria-live="polite"></div>
+
+  <footer class="soft-footer">
+    <div class="container footer-flex">
+      <strong>Ventura Forum '26</strong>
+      <span>Aplikasi Event & Ticket Management — Project UAS Pemrograman Web 1</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
